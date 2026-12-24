@@ -164,6 +164,12 @@ class TestContentStatusModifyFunctional(unittest.TestCase):
             "Authorization", f"Basic {TEST_USER_NAME}:{TEST_USER_PASSWORD}"
         )
 
+    def test_history_uses_date_widgets_without_legacy_calendar_assets(self):
+        self.browser.open(f"{self.portal_url}/d1/content_status_history")
+        self.assertIn("form.widgets.effective_date", self.browser.contents)
+        self.assertIn("form.widgets.expiration_date", self.browser.contents)
+        self.assertNotIn("/jscalendar/", self.browser.contents)
+
     def test_history_doc(self):
         self.browser.open(f"{self.portal_url}/d1/content_status_history")
         self.browser.getControl("Save").click()

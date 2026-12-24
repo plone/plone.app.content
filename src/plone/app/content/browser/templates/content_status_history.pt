@@ -15,25 +15,6 @@
                  " />
   </metal:block>
 
-  <metal:calendar fill-slot="javascript_head_slot">
-    <style media="all"
-           type="text/css"
-           tal:content="string:@import url(${portal_url}/jscalendar/calendar-system.css);"
-    ></style>
-    <script type="text/javascript"
-            tal:attributes="
-              src string:${portal_url}/jscalendar/calendar_stripped.js;
-            "
-    ></script>
-    <script charset="iso-8859-1"
-            type="text/javascript"
-            tal:condition="exists: context/jscalendar/calendar-en.js"
-            tal:attributes="
-              src string:${portal_url}/jscalendar/calendar-en.js;
-            "
-    ></script>
-  </metal:calendar>
-
   <body>
 
     <tal:comment tal:condition="nothing">
