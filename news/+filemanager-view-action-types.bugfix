@@ -1,0 +1,2 @@
+Pass the configured listing view action types to ``pat-filemanager`` so custom types can open at ``/view``.
+[MrTango]

@@ -22,6 +22,20 @@ import transaction
 import unittest
 
 
+class FolderContentsViewTests(unittest.TestCase):
+    layer = PLONE_APP_CONTENT_DX_INTEGRATION_TESTING
+
+    def test_view_action_types_from_registry(self):
+        registry = getUtility(IRegistry)
+        view = getMultiAdapter(
+            (self.layer["portal"], self.layer["request"]), name="folder_contents"
+        )
+        for types in (["File", "CustomBlob"], []):
+            with self.subTest(types=types):
+                registry["plone.types_use_view_action_in_listings"] = types
+                self.assertEqual(view.get_options()["viewActionTypes"], types)
+
+
 class ContentsCopyTests(unittest.TestCase):
     layer = PLONE_APP_CONTENT_DX_INTEGRATION_TESTING
 
