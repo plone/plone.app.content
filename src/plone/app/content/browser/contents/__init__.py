@@ -191,6 +191,10 @@ class FolderContentsView(BrowserView):
         registry = getUtility(IRegistry)
         return registry.get("plone.default_page_types", [])
 
+    def view_action_types(self):
+        registry = getUtility(IRegistry)
+        return registry.get("plone.types_use_view_action_in_listings", [])
+
     @property
     def ignored_indexes(self):
         ignored = [
@@ -259,6 +263,7 @@ class FolderContentsView(BrowserView):
             "contextInfoUrl": "%s{path}/@@fc-contextInfo" % base_url,
             "setDefaultPageUrl": "%s{path}/@@fc-setDefaultPage" % base_url,
             "defaultPageTypes": self.default_page_types(),
+            "viewActionTypes": self.view_action_types(),
             "searchParam": "Title",
             "availableColumns": columns,
             "attributes": [
