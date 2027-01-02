@@ -11,46 +11,43 @@
     <div metal:fill-slot="javascript_head_slot"
          tal:omit-tag=""
     >
-      <script type="text/javascript">
-              (function($){
-                // Custom form constraints for constrain form
-                $(document).ready(function(){
-                  var preferred = $(".current_prefer_form"),
-                      allowed = $(".current_allow_form"),
-                      constrain_mode = $(".constrain_types_mode_form"),
-                      preferred_field = preferred.parents('.field'),
-                      allowed_field = allowed.parents('.field'),
-                      ACQUIRE = -1,
-                      DISABLED = 0,
-                      ENABLED = 1;
-                  function updateVisibility(){
-                    var mode = constrain_mode.val();
-                    if(mode == ENABLED){
-                      preferred_field.show();
-                      allowed_field.show();
-                    }else{
-                      preferred_field.hide();
-                      allowed_field.hide();
-                    }
-                  }
-                  function updateSelectable(){
-                    preferred.each(function(){
-                      var allowed_id = this.id.replace('allowed', 'secondary'),
-                          allowed_item = allowed_field.find("#" + allowed_id);
-                      if (this.checked){
-                        allowed_item[0].disabled = false;
-                      }else{
-                        allowed_item[0].disabled = true;
-                        allowed_item[0].checked = false;
-                      }
-                    });
-                  }
-                  constrain_mode.change(updateVisibility);
-                  updateVisibility();
-                  preferred_field.change(updateSelectable);
-                  updateSelectable();
-                })
-              }(jQuery));
+      <script>
+        // Custom form constraints for constrain form
+        document.addEventListener("DOMContentLoaded", () => {
+          const ENABLED = "1";
+          const constrain_mode = document.querySelector(".constrain_types_mode_form");
+          const allowed_types = document.querySelectorAll(".current_prefer_form");
+          const secondary_types = document.querySelectorAll(".current_allow_form");
+          const fields = new Set(
+            [...allowed_types, ...secondary_types].map((el) => el.closest(".field"))
+          );
+
+          const update_visibility = () => {
+            for (const field of fields) {
+              field.style.display = constrain_mode.value === ENABLED ? "" : "none";
+            }
+          };
+
+          // Only an allowed type can be a secondary type.
+          const update_selectable = () => {
+            for (const allowed of allowed_types) {
+              const secondary = document.getElementById(
+                allowed.id.replace("allowed", "secondary")
+              );
+              secondary.disabled = !allowed.checked;
+              if (!allowed.checked) {
+                secondary.checked = false;
+              }
+            }
+          };
+
+          constrain_mode.addEventListener("change", update_visibility);
+          update_visibility();
+          for (const allowed of allowed_types) {
+            allowed.addEventListener("change", update_selectable);
+          }
+          update_selectable();
+        });
       </script>
     </div>
 
